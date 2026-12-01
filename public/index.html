@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERP Bancario Integral Cloud · Prototipo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <div>
+      <h1>ERP Bancario Integral Cloud</h1>
+      <p>Prototipo · Clean Architecture · Grupo 7</p>
+    </div>
+    <label class="rol">Usuario
+      <select id="usuario">
+        <option value="asesor">Asesor comercial</option>
+        <option value="cajero">Cajero / Operador</option>
+        <option value="analista">Analista de crédito</option>
+        <option value="gerente">Gerente de oficina</option>
+        <option value="auditor">Auditor interno</option>
+      </select>
+    </label>
+  </header>
+
+  <nav class="pestanas" id="pestanas">
+    <button data-vista="tablero" class="activa">Tablero</button>
+    <button data-vista="clientes">Clientes</button>
+    <button data-vista="captacion">Captación</button>
+    <button data-vista="colocacion">Colocación</button>
+    <button data-vista="control">Contabilidad y auditoría</button>
+  </nav>
+
+  <div id="aviso" class="aviso" role="status" hidden></div>
+  <main id="vista"></main>
+
+  <footer>
+    Capas: 1 Entidades · 2 Adaptadores de salida · 3 Casos de uso · 4 Infraestructura.
+    Esta interfaz solo llama a la API REST (<code>/api</code>); las reglas del banco viven en el servidor.
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

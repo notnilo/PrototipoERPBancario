@@ -1,0 +1,53 @@
+:root {
+  --tinta: #14213d;
+  --fondo: #f4f6fa;
+  --panel: #ffffff;
+  --linea: #dfe3ec;
+  --marca: #0b5fa5;
+  --marca-suave: #e6f0f9;
+  --ok: #1b7f4b;
+  --error: #b3261e;
+  --gris: #5b6478;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tinta); background: var(--fondo); }
+.barra { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 24px; background: var(--tinta); color: #fff; }
+.barra h1 { margin: 0; font-size: 20px; }
+.barra p { margin: 2px 0 0; font-size: 13px; opacity: .75; }
+.rol { font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.pestanas { display: flex; gap: 4px; padding: 0 24px; background: var(--panel); border-bottom: 1px solid var(--linea); overflow-x: auto; }
+.pestanas button { border: 0; background: none; padding: 14px 16px; font: inherit; color: var(--gris); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+.pestanas button.activa { color: var(--marca); border-bottom-color: var(--marca); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 24px; display: grid; gap: 20px; }
+.panel { background: var(--panel); border: 1px solid var(--linea); border-radius: 10px; padding: 18px 20px; }
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+.panel h2 small { font-weight: 400; color: var(--gris); margin-left: 8px; }
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.indicador { background: var(--panel); border: 1px solid var(--linea); border-radius: 10px; padding: 14px 16px; }
+.indicador span { display: block; font-size: 12px; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; }
+.indicador strong { font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.barras { display: grid; gap: 10px; }
+.barras div { display: grid; grid-template-columns: 150px 1fr 150px; align-items: center; gap: 10px; font-size: 14px; }
+.barras i { display: block; height: 14px; border-radius: 7px; background: var(--marca); min-width: 2px; }
+.barras b { text-align: right; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-size: 12px; color: var(--gris); text-transform: uppercase; letter-spacing: .04em; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td:first-child { white-space: nowrap; }
+.tabla { overflow-x: auto; }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end; }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--gris); }
+input, select { font: inherit; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 7px; background: #fff; color: var(--tinta); width: 100%; }
+button.accion { font: inherit; padding: 9px 14px; border: 0; border-radius: 7px; background: var(--marca); color: #fff; cursor: pointer; }
+button.mini { font: inherit; font-size: 13px; padding: 4px 9px; border: 1px solid var(--marca); border-radius: 6px; background: var(--marca-suave); color: var(--marca); cursor: pointer; margin: 0 4px 4px 0; }
+button.mini.peligro { border-color: var(--error); color: var(--error); background: #fdeceb; }
+.etiqueta { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; background: var(--marca-suave); color: var(--marca); }
+.etiqueta.ok { background: #e3f4ea; color: var(--ok); }
+.etiqueta.mal { background: #fdeceb; color: var(--error); }
+.aviso { max-width: 1132px; margin: 16px auto 0; padding: 10px 14px; border-radius: 8px; background: #e3f4ea; color: var(--ok); }
+.aviso.error { background: #fdeceb; color: var(--error); }
+.vacio { color: var(--gris); font-style: italic; }
+footer { max-width: 1180px; margin: 0 auto; padding: 8px 24px 32px; font-size: 13px; color: var(--gris); }
+@media (max-width: 600px) { .barras div { grid-template-columns: 90px 1fr 110px; } main { padding: 16px; } }

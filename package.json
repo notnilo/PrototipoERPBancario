@@ -1,0 +1,12 @@
+{
+  "name": "prototipo-erp-bancario",
+  "version": "1.0.0",
+  "description": "Prototipo del ERP Bancario Integral Cloud con Clean Architecture (Taller final de Diseño de Software, Grupo 7)",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
