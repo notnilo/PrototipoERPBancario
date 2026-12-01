@@ -100,6 +100,8 @@ test('API REST: responde por HTTP y traduce errores de negocio a 422', async () 
     const invalido = await fetch(`${base}/api/clientes`, { method: 'POST', body: JSON.stringify({ tipo: 'PERSONA', documento: '12', nombre: 'X', ciudad: '' }) });
     assert.equal(invalido.status, 422);
     assert.equal((await fetch(`${base}/`)).status, 200);
+    assert.equal((await fetch(`${base}/src/3-casos-de-uso/casos-de-uso.js`)).status, 200);
+    assert.equal((await fetch(`${base}/package.json`)).status, 404);
     assert.equal((await fetch(`${base}/api/nada`)).status, 404);
   } finally {
     servidor.close();

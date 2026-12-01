@@ -1,18 +1,45 @@
-// Interfaz web del prototipo: solo presenta datos y llama a la API REST.
+// Interfaz web del prototipo: solo presenta datos y llama a la API.
 const $ = (sel) => document.querySelector(sel);
 const vista = $('#vista');
 const pesos = (v) => '$ ' + Math.round(v).toLocaleString('es-CO');
 const fecha = (iso) => new Date(iso).toLocaleDateString('es-CO');
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Dos modos con el MISMO código de negocio:
+//  - Backend: si la página la sirve el servidor Node, se llama a la API REST por HTTP.
+//  - GitHub Pages: no hay servidor, así que las mismas capas se ejecutan en el navegador.
+let despacharLocal = null;
+const enPages = location.hostname.endsWith('github.io');
+const hayBackend = !enPages && await fetch('api/tablero')
+  .then((r) => r.ok && (r.headers.get('content-type') ?? '').includes('json'))
+  .catch(() => false);
+if (!hayBackend) {
+  const [{ crearAplicacion }, { crearDespachador }] = await Promise.all([
+    import('../src/4-infraestructura/contenedor.js'),
+    import('../src/4-infraestructura/rutas.js'),
+  ]);
+  despacharLocal = crearDespachador(crearAplicacion({ conDatosDemo: true }).casos);
+}
+$('#modo').textContent = hayBackend
+  ? 'Modo backend: la interfaz llama a la API REST del servidor Node.'
+  : 'Modo demostración (GitHub Pages): las mismas capas del backend se ejecutan en el navegador; los datos se reinician al recargar.';
+
 async function api(ruta, cuerpo) {
-  const respuesta = await fetch('/api' + ruta, {
-    method: cuerpo ? 'POST' : 'GET',
-    headers: { 'Content-Type': 'application/json', 'X-Usuario': $('#usuario').value },
-    body: cuerpo ? JSON.stringify(cuerpo) : undefined,
-  });
-  const datos = await respuesta.json();
-  if (!respuesta.ok) throw new Error(datos.error ?? 'Error inesperado.');
+  const metodo = cuerpo ? 'POST' : 'GET';
+  const usuario = $('#usuario').value;
+  let estado, datos;
+  if (despacharLocal) {
+    ({ estado, datos } = despacharLocal(metodo, '/api' + ruta, cuerpo, usuario));
+  } else {
+    const respuesta = await fetch('api' + ruta, {
+      method: metodo,
+      headers: { 'Content-Type': 'application/json', 'X-Usuario': usuario },
+      body: cuerpo ? JSON.stringify(cuerpo) : undefined,
+    });
+    estado = respuesta.status;
+    datos = await respuesta.json();
+  }
+  if (estado >= 400) throw new Error(datos.error ?? 'Error inesperado.');
   return datos;
 }
 
